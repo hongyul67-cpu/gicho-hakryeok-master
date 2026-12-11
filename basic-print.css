@@ -22,9 +22,13 @@
   .task-row p { margin: 0; display: inline; }
   .task-row b { margin-right: 3mm; }
   .write { height: 8.5mm; border-bottom: 1px solid #61727d; }
-  .diagnosis .write { height: 12mm; }
+  .diagnosis .model { line-height: 1.7; font-size: 12pt; }
+  .diagnosis .model td, .diagnosis .model th { padding: 2.2mm; }
+  .diagnosis .write { height: 14mm; }
+  .retry .model { line-height: 1.6; }
   .transfer .write { height: 9mm; }
-  .diagnosis .task-row, .transfer .task-row { margin-bottom: 3mm; }
+  .diagnosis .task-row { margin-bottom: 6mm; }
+  .transfer .task-row { margin-bottom: 3mm; }
 }
 
 @media screen {

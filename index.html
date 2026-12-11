@@ -282,6 +282,11 @@
   <p style="text-align:center;margin:12px 0"><a href="retry-set.html" style="font-weight:800">3~5차시 · 틀린 조건을 찾아 다시 풀기</a></p>
   <p style="text-align:center;margin:12px 0"><a href="new-case.html" style="font-weight:800">6~7차시 · 처음 보는 자료에 써 보기</a></p>
 
+<details id="weeklyPapers" style="margin:1rem 0;padding:1rem;background:white;border-radius:12px"><summary style="cursor:pointer;font-weight:700">주차별 유인물과 모듈 보충지</summary>
+<div style="display:flex;flex-wrap:wrap;gap:1em;margin:1em 0;align-items:center"><strong>진단</strong><a href="handout/w01.html">1주</a><a href="handout/w02.html">2주</a><a href="handout/w03.html">3주</a><a href="handout/w04.html">4주</a><a href="handout/m1-plus.html">진단 보충지</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:1em;margin:1em 0;align-items:center"><strong>다시 풀기</strong><a href="handout/w05.html">5주</a><a href="handout/w06.html">6주</a><a href="handout/w07.html">7주</a><a href="handout/w08.html">8주</a><a href="handout/w09.html">9주</a><a href="handout/w10.html">10주</a><a href="handout/w11.html">11주</a><a href="handout/m2-plus.html">다시 풀기 보충지</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:1em;margin:1em 0;align-items:center"><strong>새 문제</strong><a href="handout/w12.html">12주</a><a href="handout/w13.html">13주</a><a href="handout/w14.html">14주</a><a href="handout/w15.html">15주</a><a href="handout/w16.html">16주</a><a href="handout/w17.html">17주</a><a href="handout/m3-plus.html">새 문제 보충지</a></div>
+</details>
   <!-- ============ 학습 화면 ============ -->
   <section id="screenStudy" class="hidden">
     <div class="card">
@@ -2573,7 +2578,17 @@ function show(id){
 (function initAssignment(){
   let qs; try{ qs = new URLSearchParams(location.search); }catch(e){ return; }
   const asgn = qs.get('asgn');
-  if(!asgn) return;
+  if(!asgn) {
+    const subject = qs.get('study');
+    if (qs.get('board') === '1') {
+      setMode('board');
+    } else if (['kor', 'eng', 'math'].includes(subject)) {
+      setMode('study');
+      document.querySelector('#studySubjectTabs [data-s="' + subject + '"]').click();
+    }
+    return;
+  }
+  document.getElementById('weeklyPapers').hidden = true;
   const plan = asgn.split(',').map(x=>{
     const [subject, level] = x.split(':');
     return { subject:(subject||'').trim(), level:(level||'').trim() };

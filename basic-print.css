@@ -26,3 +26,17 @@
   .transfer .write { height: 9mm; }
   .diagnosis .task-row, .transfer .task-row { margin-bottom: 3mm; }
 }
+
+@media screen {
+  .weekly-guide { border-top: 1px solid #9cb3bd; margin-top: 1rem; padding-top: 1rem; }
+  .weekly-guide h4, .weekly-guide p { margin: .85rem 0; }
+  .weekly-table { overflow-x: auto; background: white; padding: .6rem; }
+  .weekly-table table { width: 100%; min-width: 420px; border-collapse: collapse; }
+  .weekly-table th, .weekly-table td { border: 1px solid #99aeb9; text-align: left; padding: .4em .55em; }
+  .weekly-table thead { background: #deedf2; }
+  .weekly-table figure { margin: 0; }
+  .weekly-table svg { display: block; width: 100%; min-width: 620px; }
+  .answer-note { margin: 1.2em 0 .4em; font-size: .96em; }
+  .quick:target { padding: .6rem; background: #edf6f8; border-left: 4px solid #155878; }
+  .task-row a { display: inline-block; margin-right: .7em; }
+}

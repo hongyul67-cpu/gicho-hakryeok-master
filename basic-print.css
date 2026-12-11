@@ -1,0 +1,28 @@
+@page { size: A4 portrait; margin: 11mm; }
+@media print {
+  body, main, #worksheet {
+    background: white; color: black; margin: 0; padding: 0; border: none;
+    max-width: none; font-size: 11pt; line-height: 1.45;
+  }
+  main > :not(#worksheet), #worksheet button, .screen { display: none !important; }
+  .paper { display: block; }
+  h2 { font-size: 16pt; margin: 0 0 2mm; }
+  p.paper { margin: 1mm 0 3mm; }
+  .model { margin: 0; border-color: #44515b; padding: 3mm 4mm; font-size: 11.5pt; }
+  .model p { margin: 1mm 0 3mm; }
+  .model table { font-size: 10.5pt; }
+  .model td, .model th { padding: 1.4mm; }
+  .model .tables { display: block; }
+  .model .two { display: grid; grid-template-columns: 1fr 1fr; }
+  .bar { margin: 0; }
+  .bar text { font-size: 10px; }
+  .tag { padding: 1mm 4mm; }
+  .response-page { break-before: page; }
+  .task-row { margin: 0 0 1.6mm; break-inside: avoid; line-height: 1.26; }
+  .task-row p { margin: 0; display: inline; }
+  .task-row b { margin-right: 3mm; }
+  .write { height: 8.5mm; border-bottom: 1px solid #61727d; }
+  .diagnosis .write { height: 12mm; }
+  .transfer .write { height: 9mm; }
+  .diagnosis .task-row, .transfer .task-row { margin-bottom: 3mm; }
+}

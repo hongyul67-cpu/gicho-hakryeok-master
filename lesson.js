@@ -342,24 +342,24 @@ var LESSON = [
 },
 
 {
-  u:'🔤 영어', t:'전치사 in · on · at — 넓은 것부터 좁은 것으로',
+  u:'🔤 영어', t:'전치사 in · on · at — 장소와 시간 구별',
   svg: svg(520, 245,
     box(25, 30, 230, 96, '#eff6ff', C.blue) +
     tx(140, 54, '장소', {a:'middle', b:1, size:17, c:C.blue}) +
-    tx(45, 78, 'in', {b:1, size:15}) + tx(80, 78, '안 (넓은 공간) — in Korea, in the box', {size:12.5}) +
-    tx(45, 100, 'on', {b:1, size:15}) + tx(80, 100, '표면에 붙어 — on the wall, on the desk', {size:12.5}) +
-    tx(45, 120, 'at', {b:1, size:15}) + tx(80, 120, '한 지점 — at the door, at school', {size:12.5}) +
+    tx(45, 78, 'in', {b:1, size:15}) + tx(80, 78, '안쪽 공간 · in the box', {size:12.5}) +
+    tx(45, 100, 'on', {b:1, size:15}) + tx(80, 100, '표면 위 · on the desk', {size:12.5}) +
+    tx(45, 120, 'at', {b:1, size:15}) + tx(80, 120, '한 지점 · at the door', {size:12.5}) +
     box(270, 30, 225, 96, '#f0fdf4', C.green) +
     tx(382, 54, '시간', {a:'middle', b:1, size:17, c:C.green}) +
-    tx(288, 78, 'in', {b:1, size:15}) + tx(320, 78, '연·월·계절 — in 2012, in May', {size:12.5}) +
-    tx(288, 100, 'on', {b:1, size:15}) + tx(320, 100, '요일·날짜 — on Monday', {size:12.5}) +
-    tx(288, 120, 'at', {b:1, size:15}) + tx(320, 120, '시각 — at 9 o’clock', {size:12.5}) +
-    tx(260, 170, 'in  →  on  →  at    넓은 것에서 좁은 것으로', {a:'middle', size:18, b:1, c:C.gold}) +
+    tx(288, 78, 'in', {b:1, size:15}) + tx(320, 78, '월 · in May', {size:12.5}) +
+    tx(288, 100, 'on', {b:1, size:15}) + tx(320, 100, '요일 · on Monday', {size:12.5}) +
+    tx(288, 120, 'at', {b:1, size:15}) + tx(320, 120, '시각 · at 9 o’clock', {size:12.5}) +
+    tx(260, 170, 'in May   →   on Monday   →   at 9', {a:'middle', size:18, b:1, c:C.gold}) +
     tx(260, 205, '“한국에서(in) 월요일에(on) 9시에(at) 만나자”', {a:'middle', size:14}) +
-    tx(260, 235, '시간도 장소도 순서가 똑같다 — 이 하나만 기억하면 된다', {a:'middle', size:13, c:C.dim})),
-  cap:'in → on → at 은 넓은 것에서 좁은 것으로 가는 순서다',
+    tx(260, 235, '뜻에 따라 고른다. 같은 장소도 안쪽인지 지점인지 살핀다.', {a:'middle', size:13, c:C.dim})),
+  cap:'장소에서는 공간·표면·지점, 시간에서는 월·요일·시각을 비교한다.',
   pts:[
-    '<b>장소</b> — <b>in</b>(넓은 공간 안) → <b>on</b>(표면에 붙어) → <b>at</b>(한 지점).',
+    '<b>장소</b> — <b>in</b>(공간 안) → <b>on</b>(표면에 붙어) → <b>at</b>(한 지점).',
     '<b>시간</b>도 순서가 같다 — <b>in</b>(연·월·계절) → <b>on</b>(요일·날짜) → <b>at</b>(시각).',
     '한 문장에 다 나오면 순서가 눈에 보인다 — “<b>in</b> Korea, <b>on</b> Monday, <b>at</b> 9 o’clock”.',
     '예외처럼 보이는 것도 원리는 같다 — <b>at school</b>은 “학교라는 지점”, <b>in the school</b>은 “학교 건물 안”이다.',
@@ -566,23 +566,29 @@ var LESSON = [
 
 {
   u:'🔢 수학', t:'표와 그래프 읽기 — 축부터 본다',
-  svg: svg(520, 240,
-    '<line x1="70" y1="170" x2="450" y2="170" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<line x1="70" y1="170" x2="70" y2="46" stroke="' + C.ink + '" stroke-width="2"/>' +
+  svg: svg(560, 265,
+    tx(280, 32, '1월과 2월 완성품 수량 · 눈금이 다른 두 그래프', {a:'middle',size:14,b:1}) +
     (function(){
-      var h = [40, 70, 55, 96, 82], o = '';
-      for (var i = 0; i < h.length; i++){
-        o += '<rect x="' + (96 + i * 70) + '" y="' + (170 - h[i]) + '" width="42" height="' + h[i] + '" fill="' + C.blue + '" opacity="0.7"/>';
-        o += tx(117 + i * 70, 188, (i + 1) + '월', {a:'middle', size:11.5, c:C.dim});
-      }
-      return o;
+      var out='';
+      [0,50].forEach(function(base,j){
+        var x=79+j*256, unit=120/(60-base);
+        out+=box(x-43,38,232,183,j?'#fff7ed':'#eff6ff',j?C.gold:C.blue);
+        out+=tx(x+67,58,'시작 눈금 '+base+'개',{a:'middle',size:13,b:1});
+        [base,(base+60)/2,60].forEach(function(k){
+          var y=191-(k-base)*unit;
+          out+='<path d="M'+x+' '+y+'h162" stroke="#94a3b8" stroke-width="1"/>';
+          out+=tx(x-6,y+4,String(k),{a:'end',size:12});
+        });
+        [55,60].forEach(function(n,i){
+          var left=x+16+77*i,y=191-(n-base)*unit;
+          out+='<rect x="'+left+'" y="'+y+'" width="50" height="'+(191-y)+'" rx="2" fill="'+(i?'#164e63':'#0369a1')+'"/>';
+          out+=tx(left+25,y+20,n+'개',{a:'middle',size:13,b:1,c:'#fff'});
+          out+=tx(left+25,210,(i+1)+'월',{a:'middle',size:13});
+        });
+      });
+      return out;
     })() +
-    tx(62, 52, '값', {a:'end', size:12, b:1}) +
-    tx(456, 188, '월', {a:'end', size:12, b:1}) +
-    box(40, 200, 220, 36, '#eff6ff', C.blue) +
-    tx(150, 222, '① 가로축이 무엇인가', {a:'middle', size:12.5, b:1, c:C.blue}) +
-    box(270, 200, 210, 36, '#f0fdf4', C.green) +
-    tx(375, 222, '② 세로축 단위는 무엇인가', {a:'middle', size:12.5, b:1, c:C.green})),
+    tx(280,240,'가로축은 월, 세로축은 완성품 수량(개)',{a:'middle',size:14,b:1})),
   cap:'그래프는 모양보다 축을 먼저 본다',
   pts:[
     '그래프를 볼 때는 <b>{{축}}</b>부터 본다 — 가로축이 무엇이고 세로축이 무엇인지.',
@@ -592,7 +598,7 @@ var LESSON = [
     '"가장 많이 <b>증가한</b> 때"와 "가장 <b>많은</b> 때"는 다른 질문이다 — 문제를 정확히 읽는다.',
     '표를 그래프로 바꿀 때는 <b>무엇을 보여 주려는지</b>부터 정하고 종류를 고른다.'
   ],
-  ask:'눈금이 50부터 시작하는 막대그래프를 보면 어떤 착각을 하기 쉬울까요?',
+  ask:'1월 55개, 2월 60개다. 오른쪽 막대 길이만 보면 어떤 착각이 생길까? 실제 증가량은 몇 개인가?',
   ansq:'그래프를 읽을 때 가장 먼저 확인해야 하는 것은?',
   anso:['막대의 색','가로축과 세로축이 무엇인지','그래프 제목의 글꼴','막대의 개수'],
   ansa:1,

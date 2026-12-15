@@ -58,7 +58,7 @@ function renderQuestion(n, item) {
     if (i > 0) qRuns.push(new TextRun({ text: '', break: 1 }));
     qRuns.push(new TextRun({ text: ln, size: 22 }));
   });
-  children.push(new Paragraph({ spacing: { before: 120, after: 40 }, children: qRuns }));
+  children.push(new Paragraph({ keepNext: true, keepLines: true, spacing: { before: 60, after: 0, line: 280, lineRule: "exact" }, children: qRuns }));
 
   // 보기
   const chRuns = [];
@@ -66,7 +66,7 @@ function renderQuestion(n, item) {
     if (i > 0) chRuns.push(new TextRun({ text: '    ', size: 22 }));
     chRuns.push(new TextRun({ text: CIRC[i] + ' ' + c, size: 22 }));
   });
-  children.push(new Paragraph({ spacing: { after: 40 }, indent: { left: 200 }, children: chRuns }));
+  children.push(new Paragraph({ keepLines: true, spacing: { before: 0, after: 0, line: 280, lineRule: "exact" }, indent: { left: 200 }, children: chRuns }));
 }
 
 // ── 과목별 섹션 ──
